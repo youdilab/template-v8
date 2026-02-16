@@ -21,6 +21,7 @@ TemplateV8AudioProcessor::TemplateV8AudioProcessor()
                      #endif
                        )
 #endif
+, parameters(*this, nullptr, juce::Identifier("valueTree"), createParameterLayout())
 {
 }
 
@@ -188,4 +189,14 @@ void TemplateV8AudioProcessor::setStateInformation (const void* data, int sizeIn
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
     return new TemplateV8AudioProcessor();
+}
+
+juce::AudioProcessorValueTreeState::ParameterLayout TemplateV8AudioProcessor::createParameterLayout()
+{
+    juce::AudioProcessorValueTreeState::ParameterLayout params;
+    
+    params.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"volumeLeft", 1}, "Left Volume", 0.0, 100.0, 50.0));
+    params.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"volumeRight", 1}, "Right Volume", 0.0, 100.0, 50.0));
+    
+    return params;
 }

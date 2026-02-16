@@ -15,6 +15,7 @@
 /**
 */
 class TemplateV8AudioProcessorEditor  : public juce::AudioProcessorEditor
+, private juce::Slider::Listener
 {
 public:
     TemplateV8AudioProcessorEditor (TemplateV8AudioProcessor&);
@@ -31,6 +32,8 @@ private:
     
     juce::Slider sldVolumeLeft;
     juce::Slider sldVolumeRight;
+    
+    void sliderValueChanged(juce::Slider* slider) override;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TemplateV8AudioProcessorEditor)
 };

@@ -22,9 +22,11 @@ TemplateV8AudioProcessorEditor::TemplateV8AudioProcessorEditor (TemplateV8AudioP
     
     sldVolumeLeft.setTextValueSuffix(" units");
     sldVolumeLeft.setRange(0.0, 100.0, 1.0);
+    sldVolumeLeft.addListener(this);
     
     sldVolumeRight.setTextValueSuffix(" units");
     sldVolumeRight.setRange(0.0, 100.0, 1.0);
+    sldVolumeRight.addListener(this);
     
     addAndMakeVisible(sldVolumeLeft);
     addAndMakeVisible(sldVolumeRight);
@@ -52,4 +54,17 @@ void TemplateV8AudioProcessorEditor::resized()
     
     sldVolumeLeft.setBounds(40, 50, 300, 50);
     sldVolumeRight.setBounds(40, 130, 300, 50);
+}
+
+
+void TemplateV8AudioProcessorEditor::sliderValueChanged(juce::Slider* slider)
+{
+    if(slider == &sldVolumeLeft)
+    {
+        juce::Logger::writeToLog(juce::String(sldVolumeLeft.getValue()));
+    }
+    else if (slider == &sldVolumeRight)
+    {
+        juce::Logger::writeToLog(juce::String(sldVolumeRight.getValue()));
+    }
 }
