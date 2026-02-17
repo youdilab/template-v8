@@ -34,6 +34,8 @@ TemplateV8AudioProcessorEditor::TemplateV8AudioProcessorEditor (TemplateV8AudioP
 
 TemplateV8AudioProcessorEditor::~TemplateV8AudioProcessorEditor()
 {
+    sldVolumeLeft.removeListener(this);
+    sldVolumeRight.removeListener(this);
 }
 
 //==============================================================================
