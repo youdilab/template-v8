@@ -53,12 +53,17 @@ public:
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
 
+    void setFloatParameterValue(juce::RangedAudioParameter* parameter, float newValue);
 private:
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     juce::AudioProcessorValueTreeState parameters;
     
     std::atomic<float>* paramReadVolumeLeft{nullptr};
     std::atomic<float>* paramReadVolumeRight{nullptr};
+    
+    juce::RangedAudioParameter* paramVolumeLeft;
+    juce::RangedAudioParameter* paramVolumeRight;
+
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TemplateV8AudioProcessor)
 };

@@ -24,6 +24,8 @@ TemplateV8AudioProcessor::TemplateV8AudioProcessor()
 , parameters(*this, nullptr, juce::Identifier("valueTree"), createParameterLayout())
 , paramReadVolumeLeft(parameters.getRawParameterValue("volumeLeft"))
 , paramReadVolumeRight(parameters.getRawParameterValue("volumeRight"))
+, paramVolumeLeft(parameters.getParameter("volumeLeft"))
+, paramVolumeRight(parameters.getParameter("volumeRight"))
 {
 }
 
@@ -160,8 +162,8 @@ void TemplateV8AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
         // ..do something to the data...
     }
     
-    float volumeLeft = paramReadVolumeLeft->load();
-    float volumeRight = paramReadVolumeRight->load();
+    const float volumeLeft = paramReadVolumeLeft->load();
+    const float volumeRight = paramReadVolumeRight->load();
     
     juce::Logger::writeToLog("Process Block Left Volume: "+juce::String(volumeLeft));
     juce::Logger::writeToLog("Process Block Right Volume: "+juce::String(volumeRight));
@@ -175,7 +177,7 @@ bool TemplateV8AudioProcessor::hasEditor() const
 
 juce::AudioProcessorEditor* TemplateV8AudioProcessor::createEditor()
 {
-    return new TemplateV8AudioProcessorEditor (*this);
+    return new TemplateV8AudioProcessorEditor (*this, parameters);
 }
 
 //==============================================================================
@@ -190,6 +192,17 @@ void TemplateV8AudioProcessor::setStateInformation (const void* data, int sizeIn
 {
     // You should use this method to restore your parameters from this memory block,
     // whose contents will have been created by the getStateInformation() call.
+}
+
+void TemplateV8AudioProcessor::setFloatParameterValue(juce::RangedAudioParameter* parameter, float newValue)
+{
+    jassert(parameter!=nullptr);
+    
+    const float newValueNormalized = parameter->convertTo0to1(newValue);
+    
+    parameter->beginChangeGesture();
+    parameter->setValueNotifyingHost(newValueNormalized);
+    parameter->endChangeGesture();
 }
 
 //==============================================================================

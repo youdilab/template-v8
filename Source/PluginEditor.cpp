@@ -10,9 +10,10 @@
 #include "PluginEditor.h"
 
 //==============================================================================
-TemplateV8AudioProcessorEditor::TemplateV8AudioProcessorEditor (TemplateV8AudioProcessor& p)
+TemplateV8AudioProcessorEditor::TemplateV8AudioProcessorEditor (TemplateV8AudioProcessor& p, juce::AudioProcessorValueTreeState& parametersIn)
     : AudioProcessorEditor (&p)
     , audioProcessor (p)
+    , parametersRef(parametersIn)
     , sldVolumeLeft(juce::Slider::SliderStyle::LinearHorizontal, juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     , sldVolumeRight(juce::Slider::SliderStyle::LinearHorizontal, juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     , btnReset(juce::String("Reset"))
@@ -82,8 +83,8 @@ void TemplateV8AudioProcessorEditor::sliderValueChanged(juce::Slider* slider)
 void TemplateV8AudioProcessorEditor::buttonClicked(juce::Button* button)
 {
     if(button == &btnReset)
-    {
-        sldVolumeLeft.setValue(40.0);
-        sldVolumeRight.setValue(40.0);
+    {        
+        audioProcessor.setFloatParameterValue(parametersRef.getParameter("volumeLeft"), 45.0);
+        audioProcessor.setFloatParameterValue(parametersRef.getParameter("volumeRight"), 45.0);
     }
 }

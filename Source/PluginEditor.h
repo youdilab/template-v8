@@ -19,7 +19,7 @@ class TemplateV8AudioProcessorEditor  : public juce::AudioProcessorEditor
 , private juce::Button::Listener
 {
 public:
-    TemplateV8AudioProcessorEditor (TemplateV8AudioProcessor&);
+    TemplateV8AudioProcessorEditor (TemplateV8AudioProcessor&, juce::AudioProcessorValueTreeState&);
     ~TemplateV8AudioProcessorEditor() override;
 
     //==============================================================================
@@ -30,6 +30,7 @@ private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
     TemplateV8AudioProcessor& audioProcessor;
+    juce::AudioProcessorValueTreeState& parametersRef;
     
     juce::Slider sldVolumeLeft;
     juce::Slider sldVolumeRight;
