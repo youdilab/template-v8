@@ -17,17 +17,17 @@ TemplateV8AudioProcessorEditor::TemplateV8AudioProcessorEditor (TemplateV8AudioP
     , sldVolumeLeft(juce::Slider::SliderStyle::LinearHorizontal, juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     , sldVolumeRight(juce::Slider::SliderStyle::LinearHorizontal, juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     , btnReset(juce::String("Reset"))
+    , attchVolumeLeft(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(parametersIn,config::params::volumeLeft.id,sldVolumeLeft))
+    , attchVolumeRight(std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(parametersIn,config::params::volumeRight.id,sldVolumeRight))
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
     setSize (400, 300);
     
     sldVolumeLeft.setTextValueSuffix(" units");
-    sldVolumeLeft.setRange(0.0, 100.0, 1.0);
     sldVolumeLeft.addListener(this);
     
     sldVolumeRight.setTextValueSuffix(" units");
-    sldVolumeRight.setRange(0.0, 100.0, 1.0);
     sldVolumeRight.addListener(this);
     
     addAndMakeVisible(sldVolumeLeft);

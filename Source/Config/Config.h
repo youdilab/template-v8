@@ -26,7 +26,7 @@ namespace config
             const float defaultValue;
         };
 
-        static const audioParameterFloat volumeLeft{"volumeLeft", 1, "Volume L", 0.0f, 100.0f, 25.0f};
-        static const audioParameterFloat volumeRight{"volumeRight", 1, "Volume R", 0.0f, 100.0f, 25.0f};
+        static const audioParameterFloat volumeLeft{"volumeLeft", 1, "Volume L", 0.0f, 1.0f, 0.5f};
+        static const audioParameterFloat volumeRight{"volumeRight", 1, "Volume R", 0.0f, 1.0f, 0.5f};
     }
 }

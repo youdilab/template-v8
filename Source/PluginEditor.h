@@ -41,6 +41,9 @@ private:
     
     void sliderValueChanged(juce::Slider* slider) override;
     void buttonClicked(juce::Button* button) override;
+    
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> attchVolumeLeft;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> attchVolumeRight;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TemplateV8AudioProcessorEditor)
 };
