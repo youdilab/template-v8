@@ -56,12 +56,15 @@ public:
 
     void setFloatParameterValue(juce::RangedAudioParameter* parameter, float newValue);
 private:
+    //value tree state
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     juce::AudioProcessorValueTreeState parameters;
     
+    //parameter reading
     std::atomic<float>* paramReadVolumeLeft{nullptr};
     std::atomic<float>* paramReadVolumeRight{nullptr};
     
+    //parmeter value updating
     juce::RangedAudioParameter* paramVolumeLeft;
     juce::RangedAudioParameter* paramVolumeRight;
 

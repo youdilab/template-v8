@@ -30,8 +30,10 @@ private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
     TemplateV8AudioProcessor& audioProcessor;
+    
     juce::AudioProcessorValueTreeState& parametersRef;
     
+    //UI elements
     juce::Slider sldVolumeLeft;
     juce::Slider sldVolumeRight;
     

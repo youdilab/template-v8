@@ -162,6 +162,7 @@ void TemplateV8AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
         // ..do something to the data...
     }
     
+    //reading parameter values
     const float volumeLeft = paramReadVolumeLeft->load();
     const float volumeRight = paramReadVolumeRight->load();
     
@@ -216,6 +217,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout TemplateV8AudioProcessor::cr
 {
     juce::AudioProcessorValueTreeState::ParameterLayout params;
     
+    //addition parameters to value tree state
+    
+    //Volume Left
     params.add(std::make_unique<juce::AudioParameterFloat>(
                                                            juce::ParameterID{config::params::volumeLeft.id, config::params::volumeLeft.version},
                                                            config::params::volumeLeft.name,
@@ -225,6 +229,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout TemplateV8AudioProcessor::cr
                                                            )
                );
     
+    //Volume Right
     params.add(std::make_unique<juce::AudioParameterFloat>(
                                                            juce::ParameterID{config::params::volumeRight.id, config::params::volumeRight.version},
                                                            config::params::volumeRight.name,
