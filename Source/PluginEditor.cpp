@@ -84,7 +84,7 @@ void TemplateV8AudioProcessorEditor::buttonClicked(juce::Button* button)
 {
     if(button == &btnReset)
     {        
-        audioProcessor.setFloatParameterValue(parametersRef.getParameter("volumeLeft"), 45.0);
-        audioProcessor.setFloatParameterValue(parametersRef.getParameter("volumeRight"), 45.0);
+        audioProcessor.setFloatParameterValue(parametersRef.getParameter(config::params::volumeLeft.id), config::params::volumeLeft.defaultValue);
+        audioProcessor.setFloatParameterValue(parametersRef.getParameter(config::params::volumeRight.id), config::params::volumeRight.defaultValue);
     }
 }

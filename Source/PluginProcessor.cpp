@@ -22,10 +22,10 @@ TemplateV8AudioProcessor::TemplateV8AudioProcessor()
                        )
 #endif
 , parameters(*this, nullptr, juce::Identifier("valueTree"), createParameterLayout())
-, paramReadVolumeLeft(parameters.getRawParameterValue("volumeLeft"))
-, paramReadVolumeRight(parameters.getRawParameterValue("volumeRight"))
-, paramVolumeLeft(parameters.getParameter("volumeLeft"))
-, paramVolumeRight(parameters.getParameter("volumeRight"))
+, paramReadVolumeLeft(parameters.getRawParameterValue(config::params::volumeLeft.id))
+, paramReadVolumeRight(parameters.getRawParameterValue(config::params::volumeRight.id))
+, paramVolumeLeft(parameters.getParameter(config::params::volumeLeft.id))
+, paramVolumeRight(parameters.getParameter(config::params::volumeRight.id))
 {
 }
 
@@ -216,8 +216,22 @@ juce::AudioProcessorValueTreeState::ParameterLayout TemplateV8AudioProcessor::cr
 {
     juce::AudioProcessorValueTreeState::ParameterLayout params;
     
-    params.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"volumeLeft", 1}, "Left Volume", 0.0, 100.0, 50.0));
-    params.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{"volumeRight", 1}, "Right Volume", 0.0, 100.0, 50.0));
+    params.add(std::make_unique<juce::AudioParameterFloat>(
+                                                           juce::ParameterID{config::params::volumeLeft.id, config::params::volumeLeft.version},
+                                                           config::params::volumeLeft.name,
+                                                           config::params::volumeLeft.minValue,
+                                                           config::params::volumeLeft.maxValue,
+                                                           config::params::volumeLeft.defaultValue
+                                                           )
+               );
+    
+    params.add(std::make_unique<juce::AudioParameterFloat>(
+                                                           juce::ParameterID{config::params::volumeRight.id, config::params::volumeRight.version},
+                                                           config::params::volumeRight.name,
+                                                           config::params::volumeRight.minValue,
+                                                           config::params::volumeRight.maxValue,
+                                                           config::params::volumeRight.defaultValue)
+               );
     
     return params;
 }

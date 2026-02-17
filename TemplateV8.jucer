@@ -4,6 +4,9 @@
               addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
   <MAINGROUP id="bWsmXW" name="TemplateV8">
     <GROUP id="{4DD1A92B-C4B0-3109-B9B8-8331D958FC49}" name="Source">
+      <GROUP id="{6D995F94-19C1-8F0B-13DE-76FAF277B3E6}" name="Config">
+        <FILE id="TJzFBj" name="Config.h" compile="0" resource="0" file="Source/Config/Config.h"/>
+      </GROUP>
       <FILE id="FHOH0B" name="PluginProcessor.cpp" compile="1" resource="0"
             file="Source/PluginProcessor.cpp"/>
       <FILE id="Z8fPBV" name="PluginProcessor.h" compile="0" resource="0"
@@ -34,8 +37,8 @@
   <EXPORTFORMATS>
     <XCODE_MAC targetFolder="Builds/MacOSX">
       <CONFIGURATIONS>
-        <CONFIGURATION isDebug="1" name="Debug" targetName="TemplateV8"/>
-        <CONFIGURATION isDebug="0" name="Release" targetName="TemplateV8"/>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="TemplateV8" headerPath="../../Source/Config/**"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="TemplateV8" headerPath="../../Source/Config/**"/>
       </CONFIGURATIONS>
       <MODULEPATHS>
         <MODULEPATH id="juce_audio_basics" path="../../JUCE/modules"/>
