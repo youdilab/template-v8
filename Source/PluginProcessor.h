@@ -67,6 +67,8 @@ private:
     //parmeter value updating
     juce::RangedAudioParameter* paramVolumeLeft;
     juce::RangedAudioParameter* paramVolumeRight;
+    
+    std::array<float, 2> volumes;
 
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TemplateV8AudioProcessor)

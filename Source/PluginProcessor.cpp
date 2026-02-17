@@ -149,6 +149,10 @@ void TemplateV8AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
     for (auto i = totalNumInputChannels; i < totalNumOutputChannels; ++i)
         buffer.clear (i, 0, buffer.getNumSamples());
 
+    //reading parameter values
+    volumes[0] = paramReadVolumeLeft->load();
+    volumes[1] = paramReadVolumeRight->load();
+    
     // This is the place where you'd normally do the guts of your plugin's
     // audio processing...
     // Make sure to reset the state if your inner loop is processing
@@ -159,15 +163,14 @@ void TemplateV8AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
     {
         auto* channelData = buffer.getWritePointer (channel);
 
-        // ..do something to the data...
+        for (int sample = 0; sample < buffer.getNumSamples(); sample++)
+        {
+            channelData[sample] = channelData[sample] * volumes[channel];
+        }
     }
     
-    //reading parameter values
-    const float volumeLeft = paramReadVolumeLeft->load();
-    const float volumeRight = paramReadVolumeRight->load();
-    
-    juce::Logger::writeToLog("Process Block Left Volume: "+juce::String(volumeLeft));
-    juce::Logger::writeToLog("Process Block Right Volume: "+juce::String(volumeRight));
+    juce::Logger::writeToLog("Process Block Left Volume: "+juce::String(volumes[0]));
+    juce::Logger::writeToLog("Process Block Right Volume: "+juce::String(volumes[1]));
 }
 
 //==============================================================================
