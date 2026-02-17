@@ -57,6 +57,8 @@ private:
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
     juce::AudioProcessorValueTreeState parameters;
     
+    std::atomic<float>* paramReadVolumeLeft{nullptr};
+    std::atomic<float>* paramReadVolumeRight{nullptr};
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TemplateV8AudioProcessor)
 };

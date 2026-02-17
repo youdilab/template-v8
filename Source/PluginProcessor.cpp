@@ -22,6 +22,8 @@ TemplateV8AudioProcessor::TemplateV8AudioProcessor()
                        )
 #endif
 , parameters(*this, nullptr, juce::Identifier("valueTree"), createParameterLayout())
+, paramReadVolumeLeft(parameters.getRawParameterValue("volumeLeft"))
+, paramReadVolumeRight(parameters.getRawParameterValue("volumeRight"))
 {
 }
 
@@ -157,6 +159,12 @@ void TemplateV8AudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, j
 
         // ..do something to the data...
     }
+    
+    float volumeLeft = paramReadVolumeLeft->load();
+    float volumeRight = paramReadVolumeRight->load();
+    
+    juce::Logger::writeToLog("Process Block Left Volume: "+juce::String(volumeLeft));
+    juce::Logger::writeToLog("Process Block Right Volume: "+juce::String(volumeRight));
 }
 
 //==============================================================================
