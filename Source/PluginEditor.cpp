@@ -15,6 +15,7 @@ TemplateV8AudioProcessorEditor::TemplateV8AudioProcessorEditor (TemplateV8AudioP
     , audioProcessor (p)
     , sldVolumeLeft(juce::Slider::SliderStyle::LinearHorizontal, juce::Slider::TextEntryBoxPosition::TextBoxBelow)
     , sldVolumeRight(juce::Slider::SliderStyle::LinearHorizontal, juce::Slider::TextEntryBoxPosition::TextBoxBelow)
+    , btnReset(juce::String("Reset"))
 {
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
@@ -30,12 +31,17 @@ TemplateV8AudioProcessorEditor::TemplateV8AudioProcessorEditor (TemplateV8AudioP
     
     addAndMakeVisible(sldVolumeLeft);
     addAndMakeVisible(sldVolumeRight);
+    
+    addAndMakeVisible(btnReset);
+    btnReset.addListener(this);
 }
 
 TemplateV8AudioProcessorEditor::~TemplateV8AudioProcessorEditor()
 {
     sldVolumeLeft.removeListener(this);
     sldVolumeRight.removeListener(this);
+    
+    btnReset.removeListener(this);
 }
 
 //==============================================================================
@@ -56,6 +62,8 @@ void TemplateV8AudioProcessorEditor::resized()
     
     sldVolumeLeft.setBounds(40, 50, 300, 50);
     sldVolumeRight.setBounds(40, 130, 300, 50);
+    
+    btnReset.setBounds(40, 210, 100, 50);
 }
 
 
@@ -68,5 +76,14 @@ void TemplateV8AudioProcessorEditor::sliderValueChanged(juce::Slider* slider)
     else if (slider == &sldVolumeRight)
     {
         juce::Logger::writeToLog(juce::String(sldVolumeRight.getValue()));
+    }
+}
+
+void TemplateV8AudioProcessorEditor::buttonClicked(juce::Button* button)
+{
+    if(button == &btnReset)
+    {
+        sldVolumeLeft.setValue(40.0);
+        sldVolumeRight.setValue(40.0);
     }
 }

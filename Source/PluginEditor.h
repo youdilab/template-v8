@@ -16,6 +16,7 @@
 */
 class TemplateV8AudioProcessorEditor  : public juce::AudioProcessorEditor
 , private juce::Slider::Listener
+, private juce::Button::Listener
 {
 public:
     TemplateV8AudioProcessorEditor (TemplateV8AudioProcessor&);
@@ -33,7 +34,10 @@ private:
     juce::Slider sldVolumeLeft;
     juce::Slider sldVolumeRight;
     
+    juce::TextButton btnReset;
+    
     void sliderValueChanged(juce::Slider* slider) override;
+    void buttonClicked(juce::Button* button) override;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TemplateV8AudioProcessorEditor)
 };
